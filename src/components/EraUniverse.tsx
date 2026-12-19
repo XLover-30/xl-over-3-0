@@ -144,7 +144,7 @@ function ParticlePoints({ color, count }: { color: string; count: number }) {
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
             gl_PointSize = clamp((1.35 * uPixelRatio * 42.0) / max(1.0, -mv.z), 1.0, 4.0);
-            vAlpha = smoothstep(24.0, 2.0, -mv.z) * 0.78 + 0.12;
+            vAlpha = (1.0 - smoothstep(2.0, 24.0, -mv.z)) * 0.78 + 0.12;
           }
         `}
         fragmentShader={`
@@ -154,7 +154,7 @@ function ParticlePoints({ color, count }: { color: string; count: number }) {
             vec2 p = gl_PointCoord - 0.5;
             float d = length(p);
             if (d > 0.5) discard;
-            float a = smoothstep(0.5, 0.06, d) * vAlpha;
+            float a = (1.0 - smoothstep(0.06, 0.5, d)) * vAlpha;
             gl_FragColor = vec4(uColor, a);
           }
         `}
