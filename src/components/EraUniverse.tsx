@@ -261,6 +261,7 @@ export const EraUniverse: React.FC = () => {
   const [reducedMotion, setReducedMotion] = useState(false);
   const pauseUntil = useRef(0);
   const touchStart = useRef<number | null>(null);
+  const mouseStart = useRef<number | null>(null);
   const activeEra = ERAS[activeIndex];
 
   useEffect(() => {
@@ -348,6 +349,14 @@ export const EraUniverse: React.FC = () => {
 
           <div
             className={`eu-carousel eu-count-${visibleCount}`}
+            onMouseDown={(event) => { mouseStart.current = event.clientX; }}
+            onMouseUp={(event) => {
+              if (mouseStart.current === null) return;
+              const delta = event.clientX - mouseStart.current;
+              if (Math.abs(delta) > 42) slide(delta < 0 ? 1 : -1);
+              mouseStart.current = null;
+            }}
+            onMouseLeave={() => { mouseStart.current = null; }}
             onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
             onTouchEnd={(event) => {
               if (touchStart.current === null) return;
