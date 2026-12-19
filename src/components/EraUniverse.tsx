@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
-  ArrowLeft, ArrowRight, Facebook, Instagram, Youtube, MessageCircle,
+  ArrowLeft, ArrowRight, MessageCircle,
   ExternalLink, Menu, X, Sparkles, Check, XCircle,
 } from 'lucide-react';
+import { FacebookIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
 import { ERAS, assetPath } from '../config/eraData';
 import type { Era, SocialLink } from '../config/eraData';
 import './EraUniverse.css';
@@ -33,9 +34,9 @@ const ROOHANI_LINKS = [
 ] satisfies SocialLink[];
 
 const iconFor = (platform: SocialLink['platform']) => {
-  if (platform === 'Facebook') return Facebook;
-  if (platform === 'Instagram') return Instagram;
-  if (platform === 'YouTube') return Youtube;
+  if (platform === 'Facebook') return FacebookIcon;
+  if (platform === 'Instagram') return InstagramIcon;
+  if (platform === 'YouTube') return YoutubeIcon;
   return MessageCircle;
 };
 
@@ -54,7 +55,7 @@ function SocialButtons({ links, accent }: { links: SocialLink[]; accent: string 
             style={{ '--link-accent': accent } as React.CSSProperties}
             aria-label={`${link.label} — ${link.platform}`}
           >
-            <span className="eu-social-icon"><Icon size={18} strokeWidth={1.8} /></span>
+            <span className="eu-social-icon"><Icon className="w-[18px] h-[18px]" /></span>
             <span className="eu-social-copy">
               <strong>{link.label}</strong>
               <small>{link.platform}</small>
