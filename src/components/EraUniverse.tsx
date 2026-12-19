@@ -402,9 +402,9 @@ export const EraUniverse: React.FC = () => {
 
           <div className="eu-era-story" key={activeEra.id}>
             <span className="eu-eyebrow">{activeEra.years} · {activeEra.name.toUpperCase()} ERA</span>
-            <h2>{activeEra.character}</h2>
-            <p>{activeEra.description}</p>
             <h2 className="eu-era-question">{activeEra.question}</h2>
+            <p>{activeEra.description}</p>
+            <h2 className="eu-era-character">{activeEra.character}</h2>
             <div className="eu-answer-row">
               <button className={answer === 'yes' ? 'chosen' : ''} onClick={() => respond('yes')}><Check size={17} /> YES</button>
               <button className={answer === 'no' ? 'chosen' : ''} onClick={() => respond('no')}><XCircle size={17} /> NO</button>
